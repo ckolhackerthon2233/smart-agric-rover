@@ -8,6 +8,7 @@ from .database import init_db
 from .routes.camera_routes import router as camera_router
 from .routes.rover_routes import router as rover_router
 from .routes.sensor_routes import router as sensor_router
+from .routes.ai_routes import router as ai_router
 from .services.serial_service import serial_manager
 
 logging.basicConfig(level=logging.INFO)
@@ -26,6 +27,7 @@ app.add_middleware(
 app.include_router(sensor_router)
 app.include_router(rover_router)
 app.include_router(camera_router)
+app.include_router(ai_router)
 
 
 @app.on_event("startup")
